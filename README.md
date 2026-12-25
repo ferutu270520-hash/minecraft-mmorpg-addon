@@ -8,8 +8,8 @@ Minecraft 統合版（Bedrock Edition）用の MMORPG アドオンです。
 - Script API：`@minecraft/server` 2.0.0 / `@minecraft/server-ui` 2.0.0（ベータAPIは不要）
 
 ## 入れ方
-1. `RPG_BP` と `RPG_RP` を zip にまとめ、拡張子を `.mcaddon` にして開く
-   （またはそれぞれを `development_behavior_packs` / `development_resource_packs` に置く）
+1. [Releases](https://github.com/ferutu270520-hash/minecraft-mmorpg-addon/releases/latest) から `.mcaddon` ファイルをダウンロードして開く
+   （自分でまとめる場合は、`RPG_BP` と `RPG_RP` を zip にして拡張子を `.mcaddon` に変える）
 2. ワールドの設定で両方のパックを有効にする
 3. 更新するときは、古いバージョンを「設定 → ストレージ」から削除してから入れ直す
 
