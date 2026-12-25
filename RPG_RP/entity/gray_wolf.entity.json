@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:gray_wolf",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rpg_gray_wolf"
+      },
+      "geometry": {
+        "default": "geometry.rpg.beast"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ]
+      },
+      "animations": {
+        "a": "animation.rpg.beast_walk"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ],
+      "spawn_egg": {
+        "base_color": "#7a7a80",
+        "overlay_color": "#d0d0d8"
+      }
+    }
+  }
+}

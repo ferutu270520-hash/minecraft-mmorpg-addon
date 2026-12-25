@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:demon_eye",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rpg_demon_eye"
+      },
+      "geometry": {
+        "default": "geometry.rpg.cube"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ]
+      },
+      "animations": {
+        "a": "animation.rpg.hover"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ],
+      "spawn_egg": {
+        "base_color": "#7a1010",
+        "overlay_color": "#ffffff"
+      }
+    }
+  }
+}

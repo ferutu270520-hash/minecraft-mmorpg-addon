@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:quest_master",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/quest_master"
+      },
+      "geometry": {
+        "default": "geometry.rpg.dark_knight"
+      },
+      "scripts": {
+        "animate": [
+          "look_at_target"
+        ]
+      },
+      "animations": {
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ],
+      "spawn_egg": {
+        "base_color": "#6b4a2b",
+        "overlay_color": "#e8d5a0"
+      }
+    }
+  }
+}

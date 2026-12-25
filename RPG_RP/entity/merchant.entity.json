@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:merchant",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/merchant"
+      },
+      "geometry": {
+        "default": "geometry.rpg.dark_knight"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ],
+      "spawn_egg": {
+        "base_color": "#8b5a2b",
+        "overlay_color": "#ffd700"
+      },
+      "animations": {
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "look_at_target"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1559 @@
+{
+  "namespace": "hud",
+  "hud_title_text": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": [
+          {
+            "binding_name": "#hud_title_text_string"
+          },
+          {
+            "binding_type": "view",
+            "source_property_name": "((#hud_title_text_string - '§u§r') = #hud_title_text_string)",
+            "target_property_name": "#visible"
+          }
+        ]
+      },
+      {
+        "control_name": "subtitle_frame",
+        "operation": "remove"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "rpg_subtitle_frame": {
+              "type": "panel",
+              "size": [
+                "100%",
+                "100%cm"
+              ],
+              "controls": [
+                {
+                  "subtitle_background": {
+                    "type": "image",
+                    "size": [
+                      "100%sm + 20px",
+                      "100%sm + 5px"
+                    ],
+                    "offset": [
+                      0,
+                      16
+                    ],
+                    "texture": "textures/ui/hud_tip_text_background",
+                    "variables": [
+                      {
+                        "requires": "$subtitle_initially_visible",
+                        "$subtitle_bg": "@hud.anim_title_background_alpha_in"
+                      },
+                      {
+                        "requires": "(not $subtitle_initially_visible)",
+                        "$subtitle_bg": "@hud.anim_subtitle_background_alpha_in"
+                      }
+                    ],
+                    "alpha": "$subtitle_bg"
+                  }
+                },
+                {
+                  "rpg_subtitle": {
+                    "type": "label",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "color": "$title_command_text_color",
+                    "enable_profanity_filter": true,
+                    "text": "#text",
+                    "layer": 31,
+                    "localize": false,
+                    "font_size": "large",
+                    "variables": [
+                      {
+                        "requires": "$subtitle_initially_visible",
+                        "$anim_type": 1.0
+                      },
+                      {
+                        "requires": "(not $subtitle_initially_visible)",
+                        "$anim_type": "@hud.anim_subtitle_text_alpha_in"
+                      },
+                      {
+                        "requires": "(not $title_shadow)",
+                        "$show_shadow": false
+                      },
+                      {
+                        "requires": "$title_shadow",
+                        "$show_shadow": true
+                      }
+                    ],
+                    "shadow": "$show_shadow",
+                    "alpha": "$anim_type",
+                    "text_alignment": "center",
+                    "offset": [
+                      1,
+                      19
+                    ],
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_subtitle_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(#hud_subtitle_text_string - ('%.34s' * #hud_subtitle_text_string))",
+                        "target_property_name": "#text"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(('%.3s' * #hud_subtitle_text_string) = 'RPG')",
+                        "target_property_name": "#visible"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rpg_subtitle_raw": {
+                    "type": "label",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "color": "$title_command_text_color",
+                    "enable_profanity_filter": true,
+                    "text": "#text",
+                    "layer": 31,
+                    "localize": false,
+                    "font_size": "large",
+                    "variables": [
+                      {
+                        "requires": "$subtitle_initially_visible",
+                        "$anim_type": 1.0
+                      },
+                      {
+                        "requires": "(not $subtitle_initially_visible)",
+                        "$anim_type": "@hud.anim_subtitle_text_alpha_in"
+                      },
+                      {
+                        "requires": "(not $title_shadow)",
+                        "$show_shadow": false
+                      },
+                      {
+                        "requires": "$title_shadow",
+                        "$show_shadow": true
+                      }
+                    ],
+                    "shadow": "$show_shadow",
+                    "alpha": "$anim_type",
+                    "text_alignment": "center",
+                    "offset": [
+                      1,
+                      19
+                    ],
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_subtitle_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "#hud_subtitle_text_string",
+                        "target_property_name": "#text"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(not (('%.3s' * #hud_subtitle_text_string) = 'RPG'))",
+                        "target_property_name": "#visible"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "control_name": "mob_effects_renderer",
+        "operation": "remove"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "rpg_mob_effects@hud.mob_effects_renderer": {
+              "size": [
+                "100%",
+                "75%"
+              ],
+              "offset": [
+                0,
+                24
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center",
+              "bindings": [
+                {
+                  "binding_name": "#status_effects_visible"
+                },
+                {
+                  "binding_name": "#hud_subtitle_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#status_effects_visible and ((#hud_subtitle_text_string - 'RPGG') = #hud_subtitle_text_string))",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "rpg_sidebar@hud.rpg_sidebar": {}
+          },
+          {
+            "rpg_gauges@hud.rpg_gauges": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rpg_sidebar": {
+    "type": "image",
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": 0.6,
+    "anchor_from": "right_middle",
+    "anchor_to": "right_middle",
+    "offset": [
+      -2,
+      -8
+    ],
+    "size": [
+      "100%c + 8px",
+      "100%c + 6px"
+    ],
+    "layer": 20,
+    "controls": [
+      {
+        "rpg_sidebar_label": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "text": "#text",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "shadow": true,
+          "localize": false,
+          "font_scale_factor": 0.8,
+          "text_alignment": "left",
+          "layer": 21,
+          "size": [
+            "default",
+            "default"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string - '§u§r§u§r')",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((not ((#hud_title_text_string - '§u§r§u§r') = #hud_title_text_string)) and (not ((#hud_title_text_string - '§u§r§u§r') = '')))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "rpg_gauges": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 5,
+    "controls": [
+      {
+        "rpg_hp": {
+          "type": "panel",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            -50,
+            -29
+          ],
+          "size": [
+            82,
+            11
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "rpg_hp_bg": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_bar_bg",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "size": [
+                  82,
+                  11
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "rpg_hp_fill_1": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_low",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  4,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h01') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_2": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_low",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  8,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h02') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_3": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_low",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  12,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h03') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_4": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_low",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  16,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h04') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_5": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_low",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  20,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h05') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_6": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  24,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h06') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_7": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  28,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h07') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_8": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  32,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h08') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_9": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  36,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h09') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_10": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  40,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h10') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_11": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  44,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h11') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_12": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  48,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h12') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_13": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  52,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h13') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_14": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  56,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h14') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_15": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  60,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h15') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_16": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  64,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h16') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_17": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  68,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h17') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_18": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  72,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h18') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_19": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  76,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h19') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_fill_20": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_hp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  80,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'h20') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_hp_text": {
+                "type": "label",
+                "text": "#text",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "shadow": true,
+                "localize": false,
+                "font_scale_factor": 0.65,
+                "text_alignment": "center",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  0.5
+                ],
+                "layer": 6,
+                "size": [
+                  82,
+                  "default"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('%.12s' * (#hud_subtitle_text_string - ('%.10s' * #hud_subtitle_text_string)))",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rpg_mp": {
+          "type": "panel",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            50,
+            -29
+          ],
+          "size": [
+            82,
+            11
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "rpg_mp_bg": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_bar_bg",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "size": [
+                  82,
+                  11
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "rpg_mp_fill_1": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  4,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm01') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_2": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  8,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm02') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_3": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  12,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm03') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_4": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  16,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm04') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_5": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  20,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm05') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_6": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  24,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm06') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_7": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  28,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm07') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_8": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  32,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm08') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_9": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  36,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm09') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_10": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  40,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm10') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_11": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  44,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm11') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_12": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  48,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm12') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_13": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  52,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm13') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_14": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  56,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm14') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_15": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  60,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm15') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_16": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  64,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm16') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_17": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  68,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm17') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_18": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  72,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm18') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_19": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  76,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm19') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_fill_20": {
+                "type": "image",
+                "keep_ratio": false,
+                "texture": "textures/ui/rpg_mp_fill",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  1,
+                  0
+                ],
+                "size": [
+                  80,
+                  9
+                ],
+                "layer": 3,
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#hud_subtitle_text_string - 'm20') = #hud_subtitle_text_string))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "rpg_mp_text": {
+                "type": "label",
+                "text": "#text",
+                "color": [
+                  1,
+                  1,
+                  1
+                ],
+                "shadow": true,
+                "localize": false,
+                "font_scale_factor": 0.65,
+                "text_alignment": "center",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  0.5
+                ],
+                "layer": 6,
+                "size": [
+                  82,
+                  "default"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_subtitle_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('%.12s' * (#hud_subtitle_text_string - ('%.22s' * #hud_subtitle_text_string)))",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#hud_visible_centered_gui_elements"
+      },
+      {
+        "binding_name": "#hud_subtitle_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hud_visible_centered_gui_elements and (not ((#hud_subtitle_text_string - 'RPGG') = #hud_subtitle_text_string)))",
+        "target_property_name": "#visible"
+      }
+    ]
+  }
+}

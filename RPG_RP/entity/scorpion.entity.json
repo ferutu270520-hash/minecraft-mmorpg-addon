@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:scorpion",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rpg_scorpion"
+      },
+      "geometry": {
+        "default": "geometry.rpg.beast"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ]
+      },
+      "animations": {
+        "a": "animation.rpg.beast_walk"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ],
+      "spawn_egg": {
+        "base_color": "#a07a3a",
+        "overlay_color": "#3a2a10"
+      }
+    }
+  }
+}

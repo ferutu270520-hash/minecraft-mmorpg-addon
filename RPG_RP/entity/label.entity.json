@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:label",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rpg_slime"
+      },
+      "geometry": {
+        "default": "geometry.rpg.empty"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ]
+    }
+  }
+}

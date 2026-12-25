@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rpg:mp_potion_hi",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rpg_mp_potion_hi",
+      "minecraft:max_stack_size": 16,
+      "minecraft:glint": true
+    }
+  }
+}

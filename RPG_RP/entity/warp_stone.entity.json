@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rpg:warp_stone",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warp_stone"
+      },
+      "geometry": {
+        "default": "geometry.rpg.pillar"
+      },
+      "render_controllers": [
+        "controller.render.rpg_default"
+      ],
+      "spawn_egg": {
+        "base_color": "#555566",
+        "overlay_color": "#40c8ff"
+      },
+      "animations": {
+        "a": "animation.rpg.spin"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ]
+      }
+    }
+  }
+}

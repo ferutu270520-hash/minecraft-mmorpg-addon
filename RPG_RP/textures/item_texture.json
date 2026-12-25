@@ -1,0 +1,195 @@
+{
+    "resource_pack_name": "rpg",
+    "texture_name": "atlas.items",
+    "texture_data": {
+        "rpg_status_book": {
+            "textures": "textures/items/status_book"
+        },
+        "rpg_skill_fireball": {
+            "textures": "textures/items/skill_fireball"
+        },
+        "rpg_skill_heal": {
+            "textures": "textures/items/skill_heal"
+        },
+        "rpg_skill_whirlwind": {
+            "textures": "textures/items/skill_whirlwind"
+        },
+        "rpg_skill_thunder": {
+            "textures": "textures/items/skill_thunder"
+        },
+        "rpg_boss_key": {
+            "textures": "textures/items/boss_key"
+        },
+        "rpg_skill_brave": {
+            "textures": "textures/items/skill_brave"
+        },
+        "rpg_skill_meteor": {
+            "textures": "textures/items/skill_meteor"
+        },
+        "rpg_skill_arrowrain": {
+            "textures": "textures/items/skill_arrowrain"
+        },
+        "rpg_skill_sanctuary": {
+            "textures": "textures/items/skill_sanctuary"
+        },
+        "rpg_dungeon_key": {
+            "textures": "textures/items/dungeon_key"
+        },
+        "rpg_skill_holyblade": {
+            "textures": "textures/items/skill_holyblade"
+        },
+        "rpg_skill_blizzard": {
+            "textures": "textures/items/skill_blizzard"
+        },
+        "rpg_skill_snipe": {
+            "textures": "textures/items/skill_snipe"
+        },
+        "rpg_skill_resurrection": {
+            "textures": "textures/items/skill_resurrection"
+        },
+        "rpg_mp_potion": {
+            "textures": "textures/items/mp_potion"
+        },
+        "rpg_hp_potion": {
+            "textures": "textures/items/hp_potion"
+        },
+        "rpg_power_food": {
+            "textures": "textures/items/power_food"
+        },
+        "rpg_guard_food": {
+            "textures": "textures/items/guard_food"
+        },
+        "rpg_swift_elixir": {
+            "textures": "textures/items/swift_elixir"
+        },
+        "rpg_xp_elixir": {
+            "textures": "textures/items/xp_elixir"
+        },
+        "rpg_pet_egg": {
+            "textures": "textures/items/pet_egg"
+        },
+        "rpg_inferno_sigil": {
+            "textures": "textures/items/inferno_sigil"
+        },
+        "rpg_void_sigil": {
+            "textures": "textures/items/void_sigil"
+        },
+        "rpg_slime_crown": {
+            "textures": "textures/items/slime_crown"
+        },
+        "rpg_mount_whistle": {
+            "textures": "textures/items/mount_whistle"
+        },
+        "rpg_demon_blade": {
+            "textures": "textures/items/demon_blade"
+        },
+        "rpg_slime_scepter": {
+            "textures": "textures/items/slime_scepter"
+        },
+        "rpg_inferno_staff": {
+            "textures": "textures/items/inferno_staff"
+        },
+        "rpg_void_blade": {
+            "textures": "textures/items/void_blade"
+        },
+        "rpg_spell_focus": {
+            "textures": "textures/items/spell_focus"
+        },
+        "rpg_skill_step": {
+            "textures": "textures/items/skill_step"
+        },
+        "rpg_admin_wand": {
+            "textures": "textures/items/admin_wand"
+        },
+        "rpg_beast_horn": {
+            "textures": "textures/items/beast_horn"
+        },
+        "rpg_wolf_fang": {
+            "textures": "textures/items/wolf_fang"
+        },
+        "rpg_ancient_wood": {
+            "textures": "textures/items/ancient_wood"
+        },
+        "rpg_spirit_dust": {
+            "textures": "textures/items/spirit_dust"
+        },
+        "rpg_golem_core": {
+            "textures": "textures/items/golem_core"
+        },
+        "rpg_venom_sac": {
+            "textures": "textures/items/venom_sac"
+        },
+        "rpg_dark_crystal": {
+            "textures": "textures/items/dark_crystal"
+        },
+        "rpg_flame_core": {
+            "textures": "textures/items/flame_core"
+        },
+        "rpg_void_shard": {
+            "textures": "textures/items/void_shard"
+        },
+        "rpg_boss_proof": {
+            "textures": "textures/items/boss_proof"
+        },
+        "rpg_hearty_stew": {
+            "textures": "textures/items/hearty_stew"
+        },
+        "rpg_fish_meal": {
+            "textures": "textures/items/fish_meal"
+        },
+        "rpg_hunter_bento": {
+            "textures": "textures/items/hunter_bento"
+        },
+        "rpg_miner_tonic": {
+            "textures": "textures/items/miner_tonic"
+        },
+        "rpg_hp_potion_hi": {
+            "textures": "textures/items/hp_potion_hi"
+        },
+        "rpg_mp_potion_hi": {
+            "textures": "textures/items/mp_potion_hi"
+        },
+        "rpg_flame_ward": {
+            "textures": "textures/items/flame_ward"
+        },
+        "rpg_void_tonic": {
+            "textures": "textures/items/void_tonic"
+        },
+        "rpg_skill_shadowstep": {
+            "textures": "textures/items/skill_shadowstep"
+        },
+        "rpg_skill_assassinate": {
+            "textures": "textures/items/skill_assassinate"
+        },
+        "rpg_holy_sword": {
+            "textures": "textures/items/holy_sword"
+        },
+        "rpg_astral_staff": {
+            "textures": "textures/items/astral_staff"
+        },
+        "rpg_gale_bow": {
+            "textures": "textures/items/gale_bow"
+        },
+        "rpg_saint_rod": {
+            "textures": "textures/items/saint_rod"
+        },
+        "rpg_shadow_dagger": {
+            "textures": "textures/items/shadow_dagger"
+        },
+        "rpg_skill_rampage": {
+            "textures": "textures/items/skill_rampage"
+        },
+        "rpg_skill_elemstorm": {
+            "textures": "textures/items/skill_elemstorm"
+        },
+        "rpg_skill_volley": {
+            "textures": "textures/items/skill_volley"
+        },
+        "rpg_skill_gaia": {
+            "textures": "textures/items/skill_gaia"
+        },
+        "rpg_skill_phantom": {
+            "textures": "textures/items/skill_phantom"
+        }
+    }
+}

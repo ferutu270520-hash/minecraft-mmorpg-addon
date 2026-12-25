@@ -1,0 +1,27 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "RPGアドオン RP",
+    "description": "遺跡の拠点・ダンジョン10段階（Lv1〜99）・特性・素材クラフト・納品依頼・試練の塔・ギルドクエスト・アクセサリー・盗賊・行商人・ギルド対抗戦・福引き・HP/MPゲージ・ファンタジー風の見た目と効果音・レイド・迷宮・第2上位職 v2.15",
+    "uuid": "673c7066-d099-42e8-bfb4-0bbe1069a571",
+    "version": [2, 16, 3],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8c97e697-448d-4a5f-87b5-8db2a72c1fb4",
+      "version": [2, 16, 3]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8bea23d6-5176-46fa-b4e6-4d4d60b4cf82",
+      "version": [2, 16, 3]
+    }
+  ]
+}

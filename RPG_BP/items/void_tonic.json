@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rpg:void_tonic",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rpg_void_tonic",
+      "minecraft:max_stack_size": 16,
+      "minecraft:glint": true
+    }
+  }
+}
